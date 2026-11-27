@@ -121,6 +121,16 @@ def construire():
                             "" if champs["fichier"] == "index.html" else champs["fichier"])
         page = page.replace("{{PRECHARGEMENT}}", champs.get("prechargement", ""))
         page = page.replace("{{DONNEES_STRUCTUREES}}", champs.get("donnees", ""))
+        # Campagne App Store propre à la page (les outils gratuits) : le
+        # script du site l'ajoute aux liens de téléchargement (`ct=`), ce
+        # qui permet de compter, dans App Store Connect, les
+        # téléchargements venus de chaque outil.
+        campagne = champs.get("campagne", "")
+        if campagne and not re.match(r"^[a-z0-9-]+$", campagne):
+            raise SystemExit("%s : campagne invalide → %r (minuscules, chiffres "
+                             "et tirets seulement)" % (nom, campagne))
+        page = page.replace("{{CAMPAGNE}}",
+                            ' data-campagne="%s"' % campagne if campagne else "")
         page = page.replace("{{CONTENU}}", contenu)
         page = page.replace("{{V_CSS}}", version_css)
         page = page.replace("{{V_JS}}", version_js)

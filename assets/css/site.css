@@ -1557,3 +1557,193 @@ a.ressource:hover{
   .comparatif__oui, .comparatif__non{ width: 24px; height: 24px; font-size: 13px; border-radius: 7px; }
   .comparatif__valeur{ font-size: 12px; }
 }
+
+
+/* ══════════════════════════════════════════════════════════════
+   OUTILS GRATUITS (test facture électronique, simulateur URSSAF)
+   Tout se calcule dans le navigateur : aucun champ n'est envoyé.
+   Les choix sont de vrais boutons radio et cases à cocher, habillés
+   en cartes : lisibles au clavier et par les lecteurs d'écran.
+   ══════════════════════════════════════════════════════════════ */
+.outil{
+  max-width: 760px;
+  margin-inline: auto;
+  background: #fff;
+  border: 1px solid var(--trait);
+  border-radius: var(--r-md);
+  padding: 24px 18px;
+  box-shadow: 0 24px 48px -40px rgba(15,14,28,.45);
+}
+@media (min-width: 768px){ .outil{ padding: 32px 30px; } }
+
+.question-outil{ border: 0; margin: 0 0 26px; padding: 0; min-width: 0; }
+.question-outil:last-of-type{ margin-bottom: 8px; }
+.question-outil legend{
+  padding: 0;
+  margin-bottom: 4px;
+  font-family: 'Schibsted Grotesk', 'Instrument Sans', sans-serif;
+  font-weight: 800;
+  font-size: 1.08rem;
+  letter-spacing: -.02em;
+  color: var(--encre);
+}
+.question-outil__aide{ font-size: .9rem; color: var(--encre-2); margin-bottom: 12px; }
+.question-outil[hidden]{ display: none; }
+
+.choix{
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 600px){ .choix--2{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.choix label{
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 14px;
+  border: 1px solid var(--trait-2);
+  border-radius: 12px;
+  background: var(--brume);
+  cursor: pointer;
+  font-size: .96rem;
+  line-height: 1.4;
+  transition: border-color .2s, background-color .2s, box-shadow .2s;
+}
+.choix label:hover{ border-color: var(--encre-3); }
+.choix input{
+  flex: none;
+  width: 20px; height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--violet);
+}
+.choix label:has(input:checked){
+  border-color: var(--violet);
+  background: #F4F2FE;
+  box-shadow: 0 0 0 1px var(--violet) inset;
+}
+.choix input:focus-visible{ outline: 3px solid var(--violet); outline-offset: 2px; }
+.choix strong{ display: block; font-weight: 700; color: var(--encre); }
+.choix small{ display: block; margin-top: 2px; font-size: .85rem; color: var(--encre-2); }
+
+.champ select{
+  font: inherit;
+  font-size: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--trait-2);
+  border-radius: 11px;
+  background: var(--brume);
+  color: var(--encre);
+}
+.champ select:focus{ background: #fff; border-color: var(--violet); outline: none; }
+.champ--montant{ margin-bottom: 26px; }
+.champ--montant input{ font-size: 1.35rem; font-weight: 700; max-width: 280px; }
+
+/* Résultat */
+.resultat{
+  max-width: 760px;
+  margin: 26px auto 0;
+  border-radius: var(--r-md);
+  border: 1px solid var(--trait-2);
+  background: #fff;
+  padding: 22px 18px;
+}
+@media (min-width: 768px){ .resultat{ padding: 28px 30px; } }
+.resultat h2{ font-size: clamp(1.35rem, 3.6vw, 1.7rem); margin-bottom: 6px; }
+.resultat h3{ font-size: 1.08rem; letter-spacing: -.02em; margin: 24px 0 8px; }
+.resultat p{ color: var(--encre-2); font-size: .97rem; }
+.resultat p + p{ margin-top: 10px; }
+.resultat a{ color: var(--violet); text-decoration: underline; text-underline-offset: 2px; }
+.resultat .points{ margin-top: 10px; }
+
+.chiffres{ margin: 16px 0 0; }
+.chiffres div{
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--trait);
+}
+.chiffres dt{ color: var(--encre-2); font-size: .96rem; }
+.chiffres dd{ margin: 0; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chiffres .chiffres__total{ border-bottom: 0; padding-top: 14px; }
+.chiffres .chiffres__total dt{ color: var(--encre); font-weight: 700; }
+.chiffres .chiffres__total dd{ font-size: 1.35rem; color: var(--violet); }
+
+/* Les trois volets du test : réception, émission, e-reporting */
+.volet{
+  margin-top: 16px;
+  padding: 18px 16px;
+  border: 1px solid var(--trait);
+  border-radius: 14px;
+  background: var(--brume);
+}
+.volet h3{ margin: 0 0 6px; }
+.volet__date{ display: block; font-weight: 700; color: var(--encre); margin-bottom: 6px; }
+.badge{
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.badge--oblige{ background: #FCE8E6; color: #A52A20; }
+.badge--bientot{ background: #FFF3DC; color: #8A5300; }
+.badge--non{ background: #E6F4EC; color: #1C7246; }
+
+.alerte{
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border-left: 4px solid var(--violet);
+  background: #F4F2FE;
+  color: var(--encre-2);
+  font-size: .94rem;
+}
+.alerte--attention{ border-left-color: #D9821F; background: #FFF6E8; }
+.alerte strong{ color: var(--encre); }
+
+/* Calendrier */
+.calendrier{ margin-top: 14px; display: flex; flex-direction: column; gap: 0; }
+.calendrier li{
+  position: relative;
+  padding: 0 0 18px 28px;
+  border-left: 2px solid var(--trait-2);
+  margin-left: 7px;
+  color: var(--encre-2);
+  font-size: .95rem;
+}
+.calendrier li:last-child{ border-left-color: transparent; padding-bottom: 0; }
+.calendrier li::before{
+  content: "";
+  position: absolute;
+  left: -9px; top: 2px;
+  width: 16px; height: 16px;
+  border-radius: 99px;
+  background: #fff;
+  border: 3px solid var(--violet);
+}
+.calendrier li.est-passe::before{ background: var(--violet); }
+.calendrier strong{ display: block; color: var(--encre); }
+
+.sources{ font-size: .9rem; color: var(--encre-2); }
+.sources li{ margin-top: 8px; }
+.sources a{ color: var(--violet); text-decoration: underline; text-underline-offset: 2px; }
+
+.encart-appli{
+  max-width: 760px;
+  margin-inline: auto;
+  padding: 24px 20px;
+  border-radius: var(--r-md);
+  background: linear-gradient(135deg, #F1EFFD, #EEF3FE);
+  border: 1px solid var(--trait-2);
+}
+.encart-appli h2{ font-size: clamp(1.35rem, 3.6vw, 1.7rem); margin-bottom: 10px; }
+.encart-appli p{ color: var(--encre-2); }
+.encart-appli .actions{ margin-top: 20px; }
+@media (min-width: 768px){ .encart-appli{ padding: 32px 30px; } }

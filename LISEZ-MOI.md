@@ -79,6 +79,10 @@ Un menu désynchronisé d'une page à l'autre est exactement ce qui fait
     description: Une phrase pour Google et pour les partages.
     fichier: tarifs.html
     onglet: ressources        (facultatif — quel onglet du menu s'allume)
+    campagne: outil-urssaf    (facultatif — ajoute ct=outil-urssaf aux liens
+                               App Store de la page, pour mesurer dans App
+                               Store Connect les téléchargements venus de
+                               chaque outil gratuit)
     ---
     <section> … le contenu … </section>
 

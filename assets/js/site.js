@@ -34,9 +34,19 @@
     var racine = document.documentElement.getAttribute('data-racine') || '';
     var surLaPageTarifs = !!document.getElementById('disponibilite');
 
+    // Campagne propre à la page (les outils gratuits) : `ct=` permet de
+    // compter dans App Store Connect les téléchargements venus de chaque
+    // outil. Elle est posée sur <html data-campagne="…"> par la
+    // construction du site (champ « campagne » de la page source).
+    var campagne = document.documentElement.getAttribute('data-campagne');
+    var adresse = URL_APP_STORE;
+    if (prete && campagne) {
+      adresse += (adresse.indexOf('?') < 0 ? '?' : '&') + 'ct=' + encodeURIComponent(campagne);
+    }
+
     for (var i = 0; i < liens.length; i++) {
       if (prete) {
-        liens[i].href = URL_APP_STORE;
+        liens[i].href = adresse;
         liens[i].target = '_blank';
         liens[i].rel = 'noopener noreferrer';
       } else {
