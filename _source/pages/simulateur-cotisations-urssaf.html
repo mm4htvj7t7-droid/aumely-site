@@ -1,0 +1,338 @@
+titre: Simulateur de cotisations URSSAF micro-entrepreneur 2026 — taux officiels | Aumely
+description: Calculez vos cotisations URSSAF de micro-entrepreneur au mois ou au trimestre : vente, prestations BIC, BNC, Cipav, ACRE, versement libératoire. Taux 2026 vérifiés sur urssaf.fr, net avant impôt et plafonds. Gratuit, sans inscription.
+fichier: simulateur-cotisations-urssaf.html
+onglet: ressources
+campagne: outil-urssaf
+donnees: <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Simulateur de cotisations URSSAF micro-entrepreneur","url":"https://aumely.fr/simulateur-cotisations-urssaf.html","applicationCategory":"FinanceApplication","operatingSystem":"Tous navigateurs","inLanguage":"fr-FR","isAccessibleForFree":true,"description":"Estimation indicative des cotisations sociales, de la contribution à la formation professionnelle et du versement libératoire d'un micro-entrepreneur, avec les taux 2026 publiés par l'Urssaf.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Aumely","url":"https://aumely.fr/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://aumely.fr/"},{"@type":"ListItem","position":2,"name":"Ressources","item":"https://aumely.fr/ressources.html"},{"@type":"ListItem","position":3,"name":"Simulateur URSSAF"}]}]}</script>
+---
+  <section class="chapeau">
+    <div class="zone chapeau__zone">
+      <span class="sur-titre monte">Outil gratuit · Micro-entrepreneur</span>
+      <h1 class="monte" data-d="1">Simulateur de cotisations URSSAF</h1>
+      <p class="chapeau__lead monte" data-d="2">
+        Votre chiffre d’affaires du mois ou du trimestre, votre activité :
+        voici ce que vous paierez à l’Urssaf, et ce qui vous reste. Taux 2026
+        vérifiés sur les sites de l’Urssaf.
+      </p>
+      <p class="mention monte" data-d="3" style="margin-top: 14px;">
+        Estimation indicative · Gratuit, sans inscription · Rien n’est envoyé : le calcul se fait dans votre navigateur.
+      </p>
+    </div>
+  </section>
+
+
+  <section class="section" style="padding-top: 20px;" aria-labelledby="simulateur-titre">
+    <div class="zone">
+      <h2 class="hors-ecran" id="simulateur-titre">Le simulateur</h2>
+
+      <form class="outil" id="simulateur-urssaf" novalidate>
+        <fieldset class="question-outil">
+          <legend>Vous déclarez votre chiffre d’affaires…</legend>
+          <div class="choix choix--2">
+            <label><input type="radio" name="periode" value="mois" checked>
+              <span><strong>Chaque mois</strong></span></label>
+            <label><input type="radio" name="periode" value="trimestre">
+              <span><strong>Chaque trimestre</strong></span></label>
+          </div>
+        </fieldset>
+
+        <div class="champ champ--montant">
+          <label for="montant" id="montant-libelle">Chiffre d’affaires encaissé sur le mois (€)</label>
+          <input id="montant" name="montant" type="text" inputmode="decimal" autocomplete="off" value="3000" aria-describedby="montant-aide">
+          <p class="question-outil__aide" id="montant-aide" style="margin: 0;">Les sommes réellement encaissées sur la période, sans TVA.</p>
+        </div>
+
+        <fieldset class="question-outil">
+          <legend>Votre activité</legend>
+          <div class="choix choix--2">
+            <label><input type="radio" name="activite" value="vente" checked>
+              <span><strong>Vente de marchandises</strong><small>achat-revente, restauration, fourniture de logement (BIC)</small></span></label>
+            <label><input type="radio" name="activite" value="bic">
+              <span><strong>Prestations de services commerciales ou artisanales</strong><small>artisanat, services commerciaux (BIC)</small></span></label>
+            <label><input type="radio" name="activite" value="bnc">
+              <span><strong>Prestations de services BNC</strong><small>professions libérales au régime général (SSI)</small></span></label>
+            <label><input type="radio" name="activite" value="cipav">
+              <span><strong>Profession libérale réglementée</strong><small>relevant de la Cipav</small></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="question-outil" id="question-metier">
+          <legend>Vous êtes…</legend>
+          <p class="question-outil__aide">Cela change seulement la contribution à la formation professionnelle.</p>
+          <div class="choix choix--2">
+            <label><input type="radio" name="metier" value="commercant" checked>
+              <span><strong>Commerçant</strong><small>activité commerciale</small></span></label>
+            <label><input type="radio" name="metier" value="artisan">
+              <span><strong>Artisan</strong><small>activité artisanale</small></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="question-outil">
+          <legend>Bénéficiez-vous de l’ACRE&nbsp;?</legend>
+          <p class="question-outil__aide">Taux réduit jusqu’à la fin du 3e trimestre civil qui suit celui de votre début d’activité. La réduction dépend de la date de début.</p>
+          <div class="choix">
+            <label><input type="radio" name="acre" value="non" checked>
+              <span><strong>Non</strong></span></label>
+            <label><input type="radio" name="acre" value="avant">
+              <span><strong>Oui, activité commencée jusqu’au 30 juin 2026</strong><small>taux réduit environ de moitié</small></span></label>
+            <label><input type="radio" name="acre" value="apres">
+              <span><strong>Oui, activité commencée à partir du 1er juillet 2026</strong><small>taux réduit d’un quart</small></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="question-outil">
+          <legend>Versement libératoire de l’impôt sur le revenu</legend>
+          <div class="choix">
+            <label><input type="checkbox" name="vl" value="oui">
+              <span><strong>J’ai opté pour le versement libératoire</strong><small>l’impôt est payé en même temps que les cotisations, sur le chiffre d’affaires</small></span></label>
+          </div>
+        </fieldset>
+      </form>
+
+      <noscript>
+        <p class="alerte" style="max-width: 760px; margin-inline: auto;">
+          Le simulateur a besoin de JavaScript. Les taux officiels sont
+          rappelés dans le tableau ci-dessous.
+        </p>
+      </noscript>
+
+      <div class="resultat" id="resultat-urssaf" hidden>
+        <h2>Votre estimation</h2>
+        <p id="urssaf-resume" aria-live="polite"></p>
+        <dl class="chiffres" id="urssaf-chiffres"></dl>
+        <div id="urssaf-notes"></div>
+        <p class="mention" style="margin-top: 16px;">Estimation indicative : elle ne remplace pas le calcul de l’Urssaf, qui fait foi lors de votre déclaration.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       LES TAUX, LISIBLES SANS LE SIMULATEUR
+       Source : autoentrepreneur.urssaf.fr, « L'essentiel du statut »
+       (taux, ACRE, formation professionnelle, versement libératoire,
+       plafonds) et urssaf.fr, actualité mise à jour le 30/01/2026
+       (BNC à 25,6 % au 1er janvier 2026). Vérifié le 27/11/2026.
+       Toute modification se reporte AUSSI dans le tableau TAUX du
+       script en bas de page.
+       ══════════════════════════════════════════════════════════ -->
+  <section class="section section--brume" aria-labelledby="taux-titre">
+    <div class="zone zone--moyen">
+      <div class="section__tete">
+        <span class="sur-titre monte">Les taux 2026</span>
+        <h2 class="monte" id="taux-titre">Ce que l’Urssaf prélève, activité par activité</h2>
+        <p class="monte" data-d="1">En pourcentage du chiffre d’affaires encaissé. Pas de chiffre d’affaires, pas de cotisations.</p>
+      </div>
+
+      <div class="texte-legal monte">
+        <div class="tableau-defilant" style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr><th scope="col">Activité</th><th scope="col">Cotisations</th><th scope="col">ACRE, début jusqu’au 30/06/2026</th><th scope="col">ACRE, début dès le 01/07/2026</th><th scope="col">Versement libératoire</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Vente de marchandises (BIC)</td><td>12,3 %</td><td>6,2 %</td><td>9,3 %</td><td>1 %</td></tr>
+              <tr><td>Prestations de services (BIC)</td><td>21,2 %</td><td>10,6 %</td><td>15,9 %</td><td>1,7 %</td></tr>
+              <tr><td>Prestations de services (BNC)</td><td>25,6 %</td><td>12,8 %</td><td>19,2 %</td><td>2,2 %</td></tr>
+              <tr><td>Profession libérale (Cipav)</td><td>23,2 %</td><td>13,4 %*</td><td>17,4 %</td><td>2,2 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>* Pour la Cipav, l’Urssaf indique que le taux réduit tient compte d’un taux minimum (CSG-CRDS et retraite complémentaire, non exonérées par l’ACRE).</p>
+        <p><strong>S’y ajoute la contribution à la formation professionnelle</strong> : 0,1 % du chiffre d’affaires pour un commerçant, 0,3 % pour un artisan, 0,2 % pour une profession libérale.</p>
+        <p><strong>Plafonds du régime micro en 2026</strong> : 203 100 € de chiffre d’affaires annuel pour la vente de marchandises, 83 600 € pour les prestations de services (BIC ou BNC). Ils se calculent au prorata la première année.
+           <strong>Franchise en base de TVA</strong> : 85 000 € pour la vente, 37 500 € pour les services (seuils majorés : 93 500 € et 41 250 €) ; seuils différents pour les avocats et les auteurs.</p>
+        <p>Les locations de meublés de tourisme classés ont un taux spécifique (6 %), non repris dans ce simulateur.</p>
+        <p>Ne sont pas comptés ici : la taxe pour frais de chambre consulaire, qui peut s’ajouter pour les commerçants et les artisans, et la cotisation foncière des entreprises (CFE), payée une fois par an.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       AUMELY, PRÉSENTÉE HONNÊTEMENT
+       Vérifié dans le code de l'application (UrssafView,
+       UrssafCalculator, 27/11/2026) : à partir des recettes saisies,
+       CA du mois civil et de l'année, taux selon l'une des quatre
+       activités, cotisations estimées du mois et montant conseillé à
+       mettre de côté. Réservé à Aumely Plus (ouvert pendant l'essai).
+       Ne calcule PAS la formation professionnelle ni le versement
+       libératoire : ne pas le prétendre.
+       ══════════════════════════════════════════════════════════ -->
+  <section class="section" aria-labelledby="aumely-titre">
+    <div class="zone">
+      <div class="encart-appli monte">
+        <span class="sur-titre">Avec Aumely</span>
+        <h2 id="aumely-titre">Votre estimation URSSAF, tenue à jour toute seule</h2>
+        <p>
+          Dans Aumely Plus, vous n’avez plus rien à recopier : à partir des
+          recettes que vous saisissez au fil des jours, l’application calcule
+          votre chiffre d’affaires du mois et de l’année, vos cotisations
+          estimées du mois selon votre activité, et le montant conseillé à
+          mettre de côté.
+        </p>
+        <ul class="points">
+          <li><strong>Aumely Plus</strong> : 4,99 €/mois ou 49,99 €/an, 14 jours d’essai, sans engagement.</li>
+          <li>Comme ici, c’est une <strong>estimation indicative</strong> ; la déclaration se fait toujours sur le site de l’Urssaf.</li>
+        </ul>
+        <div class="actions">
+          <a class="bouton bouton--degrade bouton--grand" data-appstore href="https://apps.apple.com/fr/app/id6804767478?ct=outil-urssaf">
+            Télécharger Aumely sur l’App Store
+          </a>
+          <a class="bouton bouton--clair" href="fonctionnalites.html">Voir les fonctionnalités</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section section--brume" aria-labelledby="sources-titre">
+    <div class="zone zone--etroit">
+      <h2 id="sources-titre" style="font-size: 1.3rem;">Sources officielles</h2>
+      <p class="sources" style="margin-top: 8px;">Taux vérifiés le 27 novembre 2026, valables pour 2026.</p>
+      <ul class="sources">
+        <li><a href="https://www.autoentrepreneur.urssaf.fr/portail/accueil/sinformer-sur-le-statut/lessentiel-du-statut.html" rel="noopener">autoentrepreneur.urssaf.fr — L’essentiel du statut</a> : taux de cotisations, taux ACRE avant et après le 1er juillet 2026, formation professionnelle, versement libératoire, plafonds, franchise de TVA, abattements.</li>
+        <li><a href="https://www.urssaf.fr/accueil/actualites/taux-cotisations-autoentrepeneur.html" rel="noopener">urssaf.fr — Évolution des taux de cotisations sociales des auto-entrepreneurs</a> (mise à jour du 30/01/2026) : 25,6 % pour les BNC au 1er janvier 2026, 23,2 % pour la Cipav.</li>
+        <li><a href="https://entreprendre.service-public.gouv.fr/vosdroits/F36232" rel="noopener">entreprendre.service-public.gouv.fr — Cotisations sociales d’un micro-entrepreneur</a> (vérifié le 01/01/2026) : taux avec et sans versement libératoire.</li>
+        <li><a href="https://entreprendre.service-public.gouv.fr/actualites/A18795" rel="noopener">entreprendre.service-public.gouv.fr — ACRE : l’exonération passe de 50 à 25 %</a> pour les micro-entreprises créées à partir du 1er juillet 2026 (décret n° 2026-69 du 6 février 2026).</li>
+        <li><a href="https://entreprendre.service-public.gouv.fr/vosdroits/F21746" rel="noopener">entreprendre.service-public.gouv.fr — Franchise en base de TVA</a> (seuils 2026).</li>
+      </ul>
+      <p class="sources" style="margin-top: 18px;">Autre outil gratuit : <a href="facture-electronique-obligations.html">facture électronique, quelles obligations pour vous et quand</a>.</p>
+    </div>
+  </section>
+
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   SIMULATEUR DE COTISATIONS — MICRO-ENTREPRENEUR, 2026
+   Les taux sont ceux du tableau de la page (sources citées) ; ils
+   sont exprimés en dix-millièmes (1230 = 12,30 %) et les montants en
+   centimes, pour calculer en nombres entiers, sans erreur d'arrondi.
+   Rien n'est envoyé : tout se calcule ici.
+   ══════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  var TAUX = {
+    vente: { nom: 'vente de marchandises', cotisations: 1230, acreAvant: 620,  acreApres: 930,  vl: 100, abattement: 71, plafond: 203100, tva: 85000, tvaMajore: 93500 },
+    bic:   { nom: 'prestations de services BIC', cotisations: 2120, acreAvant: 1060, acreApres: 1590, vl: 170, abattement: 50, plafond: 83600,  tva: 37500, tvaMajore: 41250 },
+    bnc:   { nom: 'prestations de services BNC', cotisations: 2560, acreAvant: 1280, acreApres: 1920, vl: 220, abattement: 34, plafond: 83600,  tva: 37500, tvaMajore: 41250 },
+    cipav: { nom: 'profession libérale Cipav', cotisations: 2320, acreAvant: 1340, acreApres: 1740, vl: 220, abattement: 34, plafond: 83600,  tva: 37500, tvaMajore: 41250 }
+  };
+  // Contribution à la formation professionnelle, en dix-millièmes.
+  var CFP = { commercant: 10, artisan: 30, liberal: 20 };
+
+  var formulaire = document.getElementById('simulateur-urssaf');
+  var bloc = document.getElementById('resultat-urssaf');
+  var resume = document.getElementById('urssaf-resume');
+  var chiffres = document.getElementById('urssaf-chiffres');
+  var notes = document.getElementById('urssaf-notes');
+  var champ = document.getElementById('montant');
+  var libelle = document.getElementById('montant-libelle');
+  var questionMetier = document.getElementById('question-metier');
+  if (!formulaire || !bloc) return;
+
+  var euros = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
+  var eurosRonds = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  function enEuros(centimes) { return euros.format(centimes / 100); }
+  function pourcent(dixMilliemes) { return (dixMilliemes / 100).toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + '\u00a0%'; }
+
+  function valeur(nom) {
+    var coche = formulaire.querySelector('input[name="' + nom + '"]:checked');
+    return coche ? coche.value : null;
+  }
+
+  // « 3 000,50 », « 3000.5 », « 3 000 € » : tout est accepté. Renvoie des
+  // centimes, ou null si la saisie n'est pas un montant.
+  function lireMontant(texte) {
+    var propre = String(texte).replace(/[\s  €]/g, '').replace(',', '.');
+    if (propre === '') return 0;
+    if (!/^\d+(\.\d{0,2})?$/.test(propre)) return null;
+    return Math.round(parseFloat(propre) * 100);
+  }
+
+  // Montant × taux (en dix-millièmes), arrondi au centime.
+  function part(centimes, dixMilliemes) { return Math.round(centimes * dixMilliemes / 10000); }
+
+  function ligne(intitule, montant, total) {
+    return '<div' + (total ? ' class="chiffres__total"' : '') + '><dt>' + intitule + '</dt><dd>' + montant + '</dd></div>';
+  }
+
+  function calculer() {
+    var periode = valeur('periode');
+    var activite = valeur('activite');
+    var acre = valeur('acre');
+    var vl = formulaire.querySelector('input[name="vl"]').checked;
+    var t = TAUX[activite];
+    var liberal = activite === 'bnc' || activite === 'cipav';
+
+    libelle.textContent = 'Chiffre d’affaires encaissé sur le ' + (periode === 'mois' ? 'mois' : 'trimestre') + ' (€)';
+    questionMetier.hidden = liberal;
+
+    var ca = lireMontant(champ.value);
+    if (ca === null) {
+      champ.setAttribute('aria-invalid', 'true');
+      resume.textContent = 'Saisissez un montant en euros, par exemple 3000 ou 2 450,50.';
+      chiffres.innerHTML = '';
+      notes.innerHTML = '';
+      bloc.hidden = false;
+      return;
+    }
+    champ.removeAttribute('aria-invalid');
+
+    var tauxCotisations = acre === 'avant' ? t.acreAvant : acre === 'apres' ? t.acreApres : t.cotisations;
+    var tauxCfp = liberal ? CFP.liberal : CFP[valeur('metier')];
+
+    var cotisations = part(ca, tauxCotisations);
+    var cfp = part(ca, tauxCfp);
+    var impot = vl ? part(ca, t.vl) : 0;
+    var totalUrssaf = cotisations + cfp + impot;
+    var netAvantImpot = ca - cotisations - cfp;
+
+    var html = '';
+    html += ligne('Chiffre d’affaires du ' + (periode === 'mois' ? 'mois' : 'trimestre'), enEuros(ca));
+    html += ligne('Cotisations sociales (' + pourcent(tauxCotisations) + (acre !== 'non' ? ', ACRE' : '') + ')', '− ' + enEuros(cotisations));
+    html += ligne('Formation professionnelle (' + pourcent(tauxCfp) + ')', '− ' + enEuros(cfp));
+    html += ligne('Net avant impôt', enEuros(netAvantImpot), !vl);
+    if (vl) {
+      html += ligne('Versement libératoire de l’impôt (' + pourcent(t.vl) + ')', '− ' + enEuros(impot));
+      html += ligne('Net après impôt', enEuros(netAvantImpot - impot), true);
+    }
+    chiffres.innerHTML = html;
+
+    resume.textContent = 'À payer à l’Urssaf pour ce ' + (periode === 'mois' ? 'mois' : 'trimestre') + ' : ' +
+      enEuros(totalUrssaf) + (vl ? ' (impôt compris)' : '') + '. Il vous reste ' +
+      enEuros(vl ? netAvantImpot - impot : netAvantImpot) + (vl ? ' après impôt.' : ' avant impôt.');
+
+    // Rappels : plafonds et TVA, sur une année au même rythme.
+    var annuel = ca * (periode === 'mois' ? 12 : 4) / 100;
+    var n = '';
+    n += '<h3>Sur une année à ce rythme</h3>';
+    n += '<p>Votre chiffre d’affaires annuel serait d’environ <strong>' + eurosRonds.format(annuel) + '</strong>. ' +
+      'Plafond du régime micro pour une activité de ' + t.nom + ' : ' + eurosRonds.format(t.plafond) + ' ; ' +
+      'seuil de la franchise en base de TVA : ' + eurosRonds.format(t.tva) + '.</p>';
+    if (annuel > t.plafond) {
+      n += '<p class="alerte alerte--attention"><strong>Au-delà du plafond du régime micro.</strong> Un dépassement deux années civiles de suite fait sortir du régime de la micro-entreprise. Parlez-en à votre expert-comptable ou à l’Urssaf.</p>';
+    }
+    if (annuel > t.tvaMajore) {
+      n += '<p class="alerte alerte--attention"><strong>Au-delà du seuil majoré de la franchise de TVA (' + eurosRonds.format(t.tvaMajore) + ').</strong> Vous deviendriez redevable de la TVA dès l’année du dépassement : vos factures devront alors faire apparaître la TVA.</p>';
+    } else if (annuel > t.tva) {
+      n += '<p class="alerte alerte--attention"><strong>Au-delà du seuil de la franchise de TVA (' + eurosRonds.format(t.tva) + ').</strong> Sur une année civile, ce dépassement vous rend redevable de la TVA l’année suivante ; au-delà de ' + eurosRonds.format(t.tvaMajore) + ', dès l’année en cours.</p>';
+    }
+    if (!vl) {
+      n += '<p>Sans versement libératoire, votre chiffre d’affaires s’ajoute aux revenus de votre foyer pour l’impôt sur le revenu, après un abattement forfaitaire de ' + t.abattement + '\u00a0%.</p>';
+    }
+    if (acre !== 'non') {
+      n += '<p>L’ACRE s’applique jusqu’à la fin du 3e trimestre civil qui suit celui de votre début d’activité ; ensuite, le taux plein de ' + pourcent(t.cotisations) + ' s’applique.</p>';
+    }
+    notes.innerHTML = n;
+    bloc.hidden = false;
+  }
+
+  formulaire.addEventListener('input', calculer);
+  formulaire.addEventListener('change', calculer);
+  formulaire.addEventListener('submit', function (e) { e.preventDefault(); calculer(); });
+  calculer();
+
+})();
+</script>
