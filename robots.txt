@@ -1,3 +1,40 @@
+# aumely.fr — tout le site est ouvert aux moteurs de recherche et aux
+# moteurs de réponse des IA. Rien n'est bloqué.
+
+# Moteurs de recherche
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# Recherche et réponses des IA
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Gemini (réponses appuyées sur le web) : ne pas bloquer
+User-agent: Google-Extended
+Allow: /
+
+# Tous les autres robots
 User-agent: *
 Allow: /
 

@@ -199,10 +199,9 @@ button{ font: inherit; }
   color: var(--encre-3);
 }
 
-/* Les plateformes, sous un bouton de téléchargement : ce qui est
-   disponible, et ce qui arrive. Android n'a NI lien NI bouton tant que
-   la fiche Google Play n'existe pas — une pastille « Android » et la
-   mention, rien qui puisse se prendre pour un téléchargement. */
+/* Les plateformes, sous un bouton de téléchargement : iPhone, et la
+   pastille Android qui mène à la fiche Google Play (en ligne depuis
+   l'automne 2026). */
 .plateformes{
   display: flex;
   flex-wrap: wrap;
@@ -236,6 +235,7 @@ button{ font: inherit; }
 .plateformes__logo{ width: 16px; height: 16px; flex: none; }
 .plateformes__android > span{ text-align: center; }
 .plateformes__android strong{ color: var(--encre); font-weight: 700; }
+.plateformes__android a{ text-decoration: underline; text-underline-offset: 2px; }
 .rappel .plateformes{ color: rgba(255,255,255,.55); margin-top: 6px; width: 100%; }
 .rappel .plateformes__android{
   border-color: rgba(255,255,255,.18);

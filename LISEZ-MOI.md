@@ -83,8 +83,37 @@ Un menu désynchronisé d'une page à l'autre est exactement ce qui fait
                                App Store de la page, pour mesurer dans App
                                Store Connect les téléchargements venus de
                                chaque outil gratuit)
+    robots: noindex           (facultatif — exclut la page de Google : pas
+                               d'adresse canonique, absente du plan du site.
+                               Sert à la page introuvable.)
+    donnees: <script type="application/ld+json">…</script>
+                              (facultatif — données structurées de la page,
+                               sur UNE ligne ; elles doivent dire la même
+                               chose que le texte visible)
     ---
     <section> … le contenu … </section>
+
+### Le plan du site (`sitemap.xml`) se fait tout seul
+
+`construire-site.py` réécrit `sitemap.xml` à chaque construction : toutes
+les pages, sauf celles en `noindex`. La date `lastmod` est celle du
+dernier commit qui a modifié la page source (ou la date du jour si la page
+vient d'être modifiée). Ne plus l'éditer à la main.
+
+Les boutons « Télécharger » portent le lien App Store EN DUR dans le
+HTML : Google, Bing et les IA lisent souvent la page sans exécuter le
+JavaScript.
+
+### Prévenir Bing après une mise en ligne : IndexNow
+
+Gratuit, sans compte. Le fichier `<clé>.txt` à la racine prouve que le
+site nous appartient : ne pas le supprimer. Après un `git push` (attendre
+une ou deux minutes) :
+
+    python3 indexnow.py
+
+`robots.txt` ouvre tout le site à Google, Bing, Apple et aux moteurs des
+IA (ChatGPT, Perplexity, Claude, Gemini). Ne bloquer aucun de ces robots.
 
 ---
 
