@@ -1,0 +1,443 @@
+titre: Générateur de facture et devis gratuit, avec les mentions obligatoires | Aumely
+description: Créez une facture ou un devis en PDF, gratuitement et sans inscription. Mentions obligatoires vérifiées sur service-public.gouv.fr, TVA non applicable (art. 293 B), contrôle des mentions manquantes. Rien n'est envoyé.
+fichier: generateur-facture-devis.html
+onglet: ressources
+campagne: generateur-facture
+donnees: <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Générateur de facture et devis","url":"https://aumely.fr/generateur-facture-devis.html","applicationCategory":"BusinessApplication","operatingSystem":"Tous navigateurs","inLanguage":"fr-FR","isAccessibleForFree":true,"dateModified":"2026-12-03","description":"Génère une facture ou un devis au format PDF depuis le navigateur, avec les mentions obligatoires listées par Service-Public. Aucune donnée n'est envoyée.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Aumely","url":"https://aumely.fr/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quelles mentions doivent figurer sur une facture ?","acceptedAnswer":{"@type":"Answer","text":"Selon Service-Public (page vérifiée le 11 août 2026) : la date d'émission, un numéro unique en séquence chronologique et continue, la date de la vente ou de la prestation, l'identité du vendeur (nom, adresse, Siren), l'identité du client, la désignation détaillée des produits ou prestations avec quantité et prix unitaire hors taxes, le taux de TVA, les totaux hors taxes et toutes taxes comprises, la date de règlement, le taux des pénalités de retard et, pour un client professionnel, l'indemnité forfaitaire de 40 € pour frais de recouvrement."}},{"@type":"Question","name":"Que mettre sur la facture quand on est en franchise en base de TVA ?","acceptedAnswer":{"@type":"Answer","text":"La mention « TVA non applicable, art. 293 B du code général des impôts » (Service-Public, page vérifiée le 11 août 2026)."}},{"@type":"Question","name":"Que risque-t-on si une mention manque ?","acceptedAnswer":{"@type":"Answer","text":"Service-Public (page vérifiée le 7 août 2026) indique une amende de 15 € par omission ou inexactitude dans les mentions obligatoires, plafonnée à 25 % du montant de la facture."}},{"@type":"Question","name":"Un PDF est-il une facture électronique ?","acceptedAnswer":{"@type":"Answer","text":"Non. Un PDF simple est une facture au format papier numérisé. L'obligation d'émettre des factures électroniques s'applique aux micro-entreprises à partir du 1er septembre 2027. Aumely Plus émet des factures électroniques vers les clients professionnels français, via la plateforme agréée Super PDP."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://aumely.fr/"},{"@type":"ListItem","position":2,"name":"Ressources","item":"https://aumely.fr/ressources.html"},{"@type":"ListItem","position":3,"name":"Générateur de facture et devis"}]}]}</script>
+---
+<style>
+  .gen{ display: grid; gap: 28px; }
+  .gen fieldset{ border: 1px solid var(--trait); border-radius: 14px; padding: 18px 16px; margin: 0; min-width: 0; background: #fff; }
+  .gen legend{ font-family: 'Schibsted Grotesk','Instrument Sans',sans-serif; font-weight: 800; padding: 0 6px; }
+  .gen .grille-champs{ display: grid; gap: 14px; grid-template-columns: minmax(0,1fr); }
+  @media (min-width: 640px){ .gen .grille-champs{ grid-template-columns: repeat(2, minmax(0,1fr)); } .gen .large{ grid-column: 1 / -1; } }
+  .gen .aide{ font-size: .85rem; color: var(--encre-2); margin: 0; }
+  .gen .ligne-prod{ display: grid; gap: 8px; grid-template-columns: minmax(0,1fr) minmax(0,1fr); padding: 12px 0; border-top: 1px solid var(--trait); }
+  .gen .ligne-prod:first-of-type{ border-top: 0; }
+  .gen .ligne-prod .champ:first-child{ grid-column: 1 / -1; }
+  @media (min-width: 640px){ .gen .ligne-prod{ grid-template-columns: 3fr 1fr 1.2fr 1fr auto; align-items: end; } .gen .ligne-prod .champ:first-child{ grid-column: auto; } }
+  .gen .bouton-petit{ cursor: pointer; font: inherit; font-size: .9rem; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--trait); background: #fff; }
+  .gen [hidden]{ display: none !important; }
+  .verif{ background: #FFF6E8; border-left: 4px solid #D9821F; border-radius: 10px; padding: 14px 16px; }
+  .verif.ok{ background: #EAF7EE; border-left-color: #2E9A5B; }
+  .verif ul{ margin: 8px 0 0 18px; padding: 0; }
+  .doc{ background: #fff; color: #111; border: 1px solid var(--trait); border-radius: 6px; padding: 28px 22px; font-size: .92rem; line-height: 1.45; box-shadow: 0 24px 48px -40px rgba(15,14,28,.45); }
+  .doc h2{ font-size: 1.5rem; margin: 0 0 4px; color: #111; }
+  .doc .doc-tete{ display: grid; gap: 16px; grid-template-columns: minmax(0,1fr); margin-bottom: 18px; }
+  @media (min-width: 640px){ .doc .doc-tete{ grid-template-columns: 1fr 1fr; } }
+  .doc table{ width: 100%; border-collapse: collapse; margin: 14px 0; font-size: .88rem; }
+  .doc th, .doc td{ border-bottom: 1px solid #ccc; padding: 6px 4px; text-align: left; vertical-align: top; }
+  .doc th.d, .doc td.d{ text-align: right; white-space: nowrap; }
+  .doc .totaux{ margin-left: auto; width: min(100%, 320px); }
+  .doc .totaux td{ border: 0; padding: 3px 4px; }
+  .doc .totaux tr.t td{ font-weight: 700; border-top: 2px solid #111; }
+  .doc .mentions{ font-size: .8rem; color: #333; margin-top: 14px; }
+  .doc .mentions p{ margin: 4px 0; }
+  .doc .signature{ margin-top: 18px; border: 1px dashed #888; min-height: 80px; padding: 8px; font-size: .8rem; }
+  .doc .vide{ color: #a33; }
+  .doc-wrap{ overflow-x: auto; }
+  @media print{
+    @page{ margin: 14mm; }
+    html, body{ background: #fff !important; }
+    .saut, .entete, .menu, .pied, .rappel, .banniere-appstore, #bandeau-appstore, main > section:not(.zone-impression){ display: none !important; }
+    .zone-impression{ padding: 0 !important; }
+    .zone-impression .zone{ max-width: none !important; padding: 0 !important; }
+    .gen > *:not(#bloc-doc){ display: none !important; }
+    .doc{ border: 0; box-shadow: none; padding: 0; }
+    .doc-wrap{ overflow: visible; }
+    #bloc-doc > h2{ display: none; }
+  }
+</style>
+
+  <section class="chapeau">
+    <div class="zone chapeau__zone">
+      <span class="sur-titre monte">Outil gratuit · Facture et devis</span>
+      <h1 class="monte" data-d="1">Générateur de facture et de devis gratuit</h1>
+      <p class="chapeau__lead monte" data-d="2">
+        <strong>Remplissez le formulaire, enregistrez en PDF.</strong> Le document reprend les mentions
+        obligatoires listées par Service-Public, et l’outil vous signale celles qu’il vous reste à compléter.
+      </p>
+      <p class="mention monte" data-d="3" style="margin-top: 14px;">
+        Gratuit, sans inscription · Rien n’est envoyé : tout se fait dans votre navigateur · Mentions vérifiées sur service-public.gouv.fr le 3 décembre 2026.
+      </p>
+    </div>
+  </section>
+
+  <section class="section zone-impression" style="padding-top: 20px;" aria-labelledby="gen-titre">
+    <div class="zone">
+      <h2 class="hors-ecran" id="gen-titre">Le générateur</h2>
+      <noscript><p class="alerte">Le générateur a besoin de JavaScript. La liste des mentions obligatoires est rappelée plus bas.</p></noscript>
+
+      <form class="gen" id="gen" novalidate autocomplete="off">
+        <fieldset>
+          <legend>Le document</legend>
+          <div class="grille-champs">
+            <div class="champ"><label for="type">Type de document</label>
+              <select id="type"><option value="facture">Facture</option><option value="devis">Devis</option></select></div>
+            <div class="champ"><label for="numero" id="l-numero">Numéro de la facture</label>
+              <input id="numero" type="text" placeholder="ex. 2026-001">
+              <p class="aide" id="a-numero">Numéro unique, en suite chronologique et continue, sans trou.</p></div>
+            <div class="champ"><label for="date-emission">Date d’émission</label><input id="date-emission" type="date"></div>
+            <div class="champ" id="c-date-presta"><label for="date-presta">Date de la vente ou de la prestation</label><input id="date-presta" type="date">
+              <p class="aide">Jour de livraison ou de fin d’exécution (ou date de versement de l’acompte).</p></div>
+            <div class="champ" id="c-echeance"><label for="echeance">Date limite de règlement</label><input id="echeance" type="date"></div>
+            <div class="champ" id="c-validite" hidden><label for="validite">Devis valable jusqu’au</label><input id="validite" type="date"></div>
+            <div class="champ"><label for="nature">Nature de l’opération</label>
+              <select id="nature"><option value="">À choisir</option><option>Prestation de services</option><option>Livraison de biens</option><option>Livraison de biens et prestation de services</option></select>
+              <p class="aide">Mention exigée par la réforme de la facturation électronique.</p></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Vous (le vendeur ou prestataire)</legend>
+          <div class="grille-champs">
+            <div class="champ"><label for="v-nom">Prénom et nom</label><input id="v-nom" type="text" autocomplete="off"></div>
+            <div class="champ"><label for="v-forme">Statut</label>
+              <select id="v-forme"><option value="ei">Entrepreneur individuel (dont micro-entrepreneur)</option><option value="societe">Société</option></select></div>
+            <div class="champ" id="c-v-capital" hidden><label for="v-societe">Dénomination, forme juridique et capital</label><input id="v-societe" type="text" placeholder="ex. NOM SAS, capital de … €"></div>
+            <div class="champ"><label for="v-siren">Numéro Siren</label><input id="v-siren" type="text" inputmode="numeric" placeholder="9 chiffres"></div>
+            <div class="champ large"><label for="v-adresse">Adresse (du siège pour une société)</label><input id="v-adresse" type="text"></div>
+            <div class="champ"><label for="v-contact">Téléphone ou e-mail (facultatif)</label><input id="v-contact" type="text"></div>
+            <div class="champ"><label for="v-tva">Régime de TVA</label>
+              <select id="v-tva"><option value="franchise">Franchise en base de TVA (TVA non applicable)</option><option value="assujetti">Je facture la TVA</option></select></div>
+            <div class="champ" id="c-v-numtva" hidden><label for="v-numtva">Numéro de TVA intracommunautaire</label><input id="v-numtva" type="text" placeholder="ex. FR…">
+              <p class="aide">Facultatif seulement si la facture est de 150 € HT ou moins.</p></div>
+            <div class="champ" id="c-v-debits" hidden><label><input type="checkbox" id="v-debits"> J’ai opté pour le paiement de la taxe d’après les débits</label></div>
+            <div class="champ large"><label><input type="checkbox" id="v-artisan"> Mon activité est artisanale</label></div>
+            <div class="champ large" id="c-v-assurance" hidden><label for="v-assurance">Assurance professionnelle : référence du contrat, assureur et couverture géographique</label><input id="v-assurance" type="text"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Votre client</legend>
+          <div class="grille-champs">
+            <div class="champ"><label for="c-type">Votre client est</label>
+              <select id="c-type"><option value="pro">Un professionnel</option><option value="part">Un particulier</option></select></div>
+            <div class="champ"><label for="c-nom" id="l-c-nom">Nom de l’entreprise</label><input id="c-nom" type="text"></div>
+            <div class="champ" id="c-c-siren"><label for="c-siren">Numéro Siren du client</label><input id="c-siren" type="text" inputmode="numeric" placeholder="9 chiffres"></div>
+            <div class="champ large"><label for="c-adresse">Adresse</label><input id="c-adresse" type="text"></div>
+            <div class="champ large"><label for="c-livraison">Adresse de livraison des biens, si elle est différente (facultatif)</label><input id="c-livraison" type="text"></div>
+            <div class="champ" id="c-c-bdc"><label for="c-bdc">Numéro du bon de commande (s’il existe)</label><input id="c-bdc" type="text"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Les prestations ou produits</legend>
+          <div id="lignes"></div>
+          <p style="margin-top: 10px;"><button type="button" class="bouton-petit" id="ajout-ligne">+ Ajouter une ligne</button></p>
+          <p class="aide" id="a-lignes">Prix unitaires hors taxes, en euros. Détaillez chaque produit ou prestation, avec la main-d’œuvre et les matériaux fournis.</p>
+          <div class="grille-champs" style="margin-top: 14px;">
+            <div class="champ"><label for="remise">Remise ou rabais accordé sur le total hors taxes (€, facultatif)</label><input id="remise" type="text" inputmode="decimal" placeholder="0"></div>
+            <div class="champ" id="c-acompte"><label for="acompte">Acompte déjà versé, TTC (€, facultatif)</label><input id="acompte" type="text" inputmode="decimal" placeholder="0"></div>
+          </div>
+        </fieldset>
+
+        <fieldset id="f-paiement">
+          <legend>Conditions de paiement</legend>
+          <div class="grille-champs">
+            <div class="champ"><label for="p-penalites">Taux des pénalités de retard</label><input id="p-penalites" type="text" placeholder="à compléter selon vos conditions de vente">
+              <p class="aide">Mention obligatoire. Reprenez le taux de vos conditions générales de vente.</p></div>
+            <div class="champ"><label for="p-escompte">Escompte pour paiement anticipé</label><input id="p-escompte" type="text" value="néant"></div>
+            <div class="champ large"><label for="p-garantie">Garantie légale de conformité (facultatif)</label><input id="p-garantie" type="text" placeholder="à indiquer si vous vendez à un particulier certains biens (électroménager, informatique, etc.)">
+              <p class="aide">Pour ces biens vendus à un particulier, la facture doit mentionner l’existence et la durée de la garantie légale de conformité.</p></div>
+            <div class="champ large"><label for="p-moyens">Moyens de paiement acceptés, IBAN (facultatif)</label><input id="p-moyens" type="text"></div>
+          </div>
+        </fieldset>
+
+        <div class="verif" id="verif" aria-live="polite"></div>
+
+        <div class="actions">
+          <button type="button" class="bouton bouton--degrade bouton--grand" id="imprimer">Enregistrer en PDF ou imprimer</button>
+          <p class="mention" style="margin: 0;">Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF ».</p>
+        </div>
+
+        <div id="bloc-doc">
+          <h2 style="font-size: 1.2rem; margin-bottom: 10px;">Aperçu du document</h2>
+          <div class="doc-wrap"><div class="doc" id="doc"></div></div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+
+  <section class="section section--brume" aria-labelledby="mentions-titre">
+    <div class="zone zone--moyen">
+      <div class="section__tete">
+        <span class="sur-titre monte">Les règles</span>
+        <h2 class="monte" id="mentions-titre">Les mentions obligatoires d’une facture</h2>
+        <p class="monte" data-d="1">Pour tous les clients (particulier, professionnel ou entité publique), selon Service-Public.</p>
+      </div>
+      <div class="texte-legal monte">
+        <ul>
+          <li><strong>Date d’émission</strong> et <strong>numéro unique</strong>, en séquence chronologique et continue.</li>
+          <li><strong>Date de la vente ou de la prestation</strong> (ou de versement de l’acompte).</li>
+          <li><strong>Vendeur</strong> : pour un entrepreneur individuel, nom, prénom et mention « Entrepreneur individuel » ou « EI », adresse, numéro Siren ; pour une société, dénomination, Siren, adresse du siège, forme juridique et capital.</li>
+          <li><strong>Client</strong> : nom de l’entreprise, ou nom complet et adresse d’un particulier. Numéro du bon de commande s’il existe.</li>
+          <li><strong>Numéro de TVA intracommunautaire</strong> du vendeur, sauf facture de 150 € HT ou moins.</li>
+          <li><strong>Désignation</strong> de chaque produit ou prestation : quantité, prix unitaire hors taxes, taux de TVA (ou exonération), réductions de prix.</li>
+          <li><strong>Totaux hors taxes et toutes taxes comprises</strong> à payer.</li>
+          <li><strong>Date de règlement</strong>, conditions d’escompte (à défaut : « Escompte pour paiement anticipé : néant »), <strong>taux des pénalités de retard</strong>, et pour un client professionnel, <strong>indemnité forfaitaire de 40 €</strong> pour frais de recouvrement.</li>
+          <li><strong>Franchise en base de TVA</strong> : « TVA non applicable, art. 293 B du code général des impôts ».</li>
+          <li><strong>Activité artisanale</strong> : références du contrat d’assurance professionnelle, coordonnées de l’assureur et couverture géographique.</li>
+        </ul>
+        <p><strong>Quatre mentions nouvelles avec la réforme de la facturation électronique</strong> (depuis le 1er septembre 2026 pour les grandes entreprises et les ETI, à partir du 1er septembre 2027 pour les micro-entreprises) : le numéro Siren du client s’il est une entreprise, l’adresse de livraison des biens si elle diffère de celle du client, la nature de l’opération (biens, services ou les deux), et la mention « Option pour le paiement de la taxe d’après les débits » si vous avez opté pour ce régime. Le générateur les prévoit toutes.</p>
+        <p>Sanction : <strong>15 € d’amende par omission ou inexactitude</strong>, dans la limite de 25 % du montant de la facture.</p>
+        <p class="sources">Sources : <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F31808" rel="noopener">Service-Public — Mentions obligatoires sur une facture</a> (vérifié le 11 août 2026, lu le 3 décembre 2026) ; <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F23208" rel="noopener">Service-Public — Tout savoir sur la facturation</a> (vérifié le 7 août 2026, lu le 3 décembre 2026).</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section" aria-labelledby="devis-titre">
+    <div class="zone zone--etroit">
+      <h2 id="devis-titre">Facture ou devis : la différence</h2>
+      <p>Le devis est un document prévisionnel : il propose un prix avant la vente ou la prestation, et il n’engage les parties qu’une fois accepté. La facture est établie après la vente ou la prestation : elle sert de preuve et fixe ce que le client doit payer. Le générateur ajoute au devis une date de validité et un cadre « Bon pour accord » à signer.</p>
+      <p class="sources">Source : <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F23208" rel="noopener">Service-Public — Tout savoir sur la facturation</a> (lu le 3 décembre 2026). Selon votre activité (travaux, dépannage…), d’autres mentions peuvent être exigées sur un devis : vérifiez les règles de votre métier.</p>
+
+      <h2 style="margin-top: 36px;">Un PDF n’est pas une facture électronique</h2>
+      <p>Ce générateur produit un PDF simple. Il convient pour émettre une facture aujourd’hui. Il ne remplace pas la facture électronique, qui passe par une plateforme agréée : l’obligation d’émettre des factures électroniques s’applique aux micro-entreprises à partir du <strong>1er septembre 2027</strong>. Pour savoir ce qui vous concerne : <a href="facture-electronique-obligations.html">le test facture électronique</a>.</p>
+    </div>
+  </section>
+
+
+  <section class="section section--brume" aria-labelledby="faq-titre">
+    <div class="zone zone--etroit">
+      <h2 id="faq-titre">Questions fréquentes</h2>
+      <div class="faq">
+        <details class="question" open><summary>Quelles mentions doivent figurer sur une facture ?</summary>
+          <p>Date d’émission, numéro unique, date de la prestation, identité du vendeur (nom, adresse, Siren) et du client, détail des produits ou prestations avec prix unitaire hors taxes et taux de TVA, totaux HT et TTC, date de règlement, taux des pénalités de retard et, pour un client professionnel, l’indemnité de 40 €. Voir la liste complète ci-dessus.</p></details>
+        <details class="question"><summary>Que mettre sur la facture en franchise en base de TVA ?</summary>
+          <p>La mention « TVA non applicable, art. 293 B du code général des impôts ». Le générateur l’ajoute quand vous choisissez ce régime.</p></details>
+        <details class="question"><summary>Que risque-t-on si une mention manque ?</summary>
+          <p>Une amende de 15 € par omission ou inexactitude, plafonnée à 25 % du montant de la facture (Service-Public, page vérifiée le 7 août 2026).</p></details>
+        <details class="question"><summary>Mes données sont-elles envoyées quelque part ?</summary>
+          <p>Non. Le document se construit dans votre navigateur, rien n’est transmis à Aumely ni à un tiers. Si vous fermez la page, la saisie est perdue : enregistrez le PDF avant.</p></details>
+        <details class="question"><summary>Peut-on faire des factures sans limite ?</summary>
+          <p>Cet outil est gratuit et sans limite, mais il oblige à ressaisir vos informations à chaque fois. L’application Aumely Plus garde vos clients et vos prestations, numérote les factures pour vous et convertit un devis en facture.</p></details>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section" aria-labelledby="aumely-titre">
+    <div class="zone">
+      <div class="encart-appli monte">
+        <span class="sur-titre">Avec Aumely</span>
+        <h2 id="aumely-titre">Ne ressaisissez plus rien</h2>
+        <p>Dans Aumely Plus, vous gardez vos clients, créez devis et factures en PDF avec votre logo, convertissez un devis accepté en facture et suivez les paiements en attente. Les factures électroniques vers vos clients professionnels français partent depuis l’application, via la plateforme agréée Super PDP.</p>
+        <ul class="points">
+          <li><strong>Aumely Plus</strong> : 4,99 €/mois ou 49,99 €/an, 14 jours d’essai, sans engagement.</li>
+          <li>L’application de base est gratuite.</li>
+        </ul>
+        <div class="actions">
+          <a class="bouton bouton--degrade bouton--grand" data-appstore href="https://apps.apple.com/fr/app/id6804767478?ct=generateur-facture">Télécharger Aumely sur l’App Store</a>
+          <a class="bouton bouton--clair" href="tarifs.html">Voir les tarifs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+<script>
+/* Générateur de facture et devis. Montants en centimes (entiers), quantités en millièmes. Rien n'est envoyé. */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var f = $('gen'); if (!f) return;
+  var eur = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
+  function E(c) { return eur.format(c / 100); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function nl(s) { return esc(s).replace(/\n/g, '<br>'); }
+  function dateFr(v) { if (!v) return ''; var p = v.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+  // Texte → nombre de centimes (2 décimales) ou de millièmes (3), null si invalide, 0 si vide.
+  function lire(t, dec) {
+    var s = String(t).replace(/[\s  €]/g, '').replace(',', '.');
+    if (s === '') return 0;
+    if (!new RegExp('^\\d+(\\.\\d{0,' + dec + '})?$').test(s)) return null;
+    return Math.round(parseFloat(s) * Math.pow(10, dec));
+  }
+  // Taux en centièmes de pour cent (20 → 2000), null si invalide, '' si vide.
+  function lireTaux(t) {
+    var s = String(t).replace(/[\s%]/g, '').replace(',', '.');
+    if (s === '') return '';
+    if (!/^\d+(\.\d{1,2})?$/.test(s)) return null;
+    return Math.round(parseFloat(s) * 100);
+  }
+  // Calcul pur (testé en dehors de la page) : lignes [{pu, qte, taux}], remise HT en centimes.
+  function calculer(lignes, remise, franchise) {
+    var sommeHT = 0, parTaux = {};
+    lignes.forEach(function (l) {
+      l.ht = Math.round(l.pu * l.qte / 1000);
+      sommeHT += l.ht;
+      var t = franchise ? 0 : l.taux;
+      parTaux[t] = (parTaux[t] || 0) + l.ht;
+    });
+    var htNet = sommeHT - remise, tvaTotal = 0, detailTva = [];
+    Object.keys(parTaux).map(Number).sort(function (a, b) { return a - b; }).forEach(function (t) {
+      // la remise se répartit au prorata des bases ; ici on l'applique à chaque taux proportionnellement
+      var base = sommeHT ? Math.round(parTaux[t] * htNet / sommeHT) : 0;
+      var tva = Math.round(base * t / 10000);
+      if (t > 0) { detailTva.push({ taux: t, base: base, tva: tva }); tvaTotal += tva; }
+    });
+    return { sommeHT: sommeHT, htNet: htNet, tva: tvaTotal, ttc: htNet + tvaTotal, detail: detailTva };
+  }
+  window.__calculFacture = calculer;
+
+  var conteneur = $('lignes');
+  function ajouterLigne(v) {
+    var d = document.createElement('div'); d.className = 'ligne-prod';
+    d.innerHTML =
+      '<div class="champ"><label>Désignation</label><input type="text" class="l-des"></div>' +
+      '<div class="champ"><label>Quantité</label><input type="text" inputmode="decimal" class="l-qte" value="1"></div>' +
+      '<div class="champ"><label>Prix unitaire HT (€)</label><input type="text" inputmode="decimal" class="l-pu"></div>' +
+      '<div class="champ l-ctaux"><label>TVA (%)</label><input type="text" inputmode="decimal" class="l-taux" placeholder="ex. 20"></div>' +
+      '<div><button type="button" class="bouton-petit l-suppr" aria-label="Supprimer cette ligne">Retirer</button></div>';
+    conteneur.appendChild(d);
+    d.querySelector('.l-suppr').addEventListener('click', function () {
+      if (conteneur.children.length > 1) { conteneur.removeChild(d); maj(); }
+    });
+    maj();
+  }
+  $('ajout-ligne').addEventListener('click', function () { ajouterLigne(); });
+
+  function lignesSaisies() {
+    var out = [];
+    Array.prototype.forEach.call(conteneur.children, function (d) {
+      out.push({
+        des: d.querySelector('.l-des').value.trim(),
+        qte: lire(d.querySelector('.l-qte').value, 3),
+        pu: lire(d.querySelector('.l-pu').value, 2),
+        taux: lireTaux(d.querySelector('.l-taux').value)
+      });
+    });
+    return out;
+  }
+
+  function maj() {
+    var devis = $('type').value === 'devis';
+    var franchise = $('v-tva').value === 'franchise';
+    var pro = $('c-type').value === 'pro';
+    var societe = $('v-forme').value === 'societe';
+    var artisan = $('v-artisan').checked;
+
+    $('l-numero').textContent = devis ? 'Numéro du devis' : 'Numéro de la facture';
+    $('c-validite').hidden = !devis;
+    $('c-date-presta').hidden = devis;
+    $('c-echeance').hidden = devis;
+    $('f-paiement').hidden = devis;
+    $('c-acompte').hidden = devis;
+    $('c-v-capital').hidden = !societe;
+    $('c-v-numtva').hidden = franchise;
+    $('c-v-debits').hidden = franchise;
+    $('c-v-assurance').hidden = !artisan;
+    $('c-c-siren').hidden = !pro;
+    $('c-c-bdc').hidden = !pro;
+    $('l-c-nom').textContent = pro ? 'Nom de l’entreprise' : 'Nom et prénom';
+    Array.prototype.forEach.call(document.querySelectorAll('.l-ctaux'), function (e) { e.hidden = franchise; });
+
+    var manque = [];
+    function exige(ok, texte) { if (!ok) manque.push(texte); }
+    var nom = $('v-nom').value.trim(), adrV = $('v-adresse').value.trim(), siren = $('v-siren').value.replace(/\s/g, '');
+    exige($('numero').value.trim(), 'le numéro ' + (devis ? 'du devis' : 'de la facture'));
+    exige($('date-emission').value, 'la date d’émission');
+    if (!devis) exige($('date-presta').value, 'la date de la vente ou de la prestation');
+    if (!devis) exige($('echeance').value, 'la date limite de règlement');
+    if (devis) exige($('validite').value, 'la durée de validité du devis');
+    exige($('nature').value, 'la nature de l’opération');
+    exige(nom, 'votre nom et prénom');
+    if (societe) exige($('v-societe').value.trim(), 'la dénomination, la forme juridique et le capital');
+    exige(/^\d{9}$/.test(siren), 'votre numéro Siren (9 chiffres)');
+    exige(adrV, 'votre adresse');
+    if (!franchise) exige($('v-numtva').value.trim(), 'votre numéro de TVA intracommunautaire (facultatif seulement si la facture est de 150 € HT ou moins)');
+    if (artisan) exige($('v-assurance').value.trim(), 'les références de votre assurance professionnelle');
+    exige($('c-nom').value.trim(), 'le nom du client');
+    exige($('c-adresse').value.trim(), 'l’adresse du client');
+    if (pro) exige(/^\d{9}$/.test($('c-siren').value.replace(/\s/g, '')), 'le numéro Siren du client (9 chiffres)');
+
+    var ls = lignesSaisies(), anomalie = false, nbOk = 0;
+    ls.forEach(function (l) {
+      if (l.qte === null || l.pu === null || l.taux === null) anomalie = true;
+      else if (l.des && l.pu > 0 && l.qte > 0) {
+        nbOk++;
+        if (!franchise && l.taux === '') anomalie = true;
+      }
+    });
+    exige(nbOk > 0, 'au moins une ligne complète (désignation, quantité, prix unitaire)');
+    if (anomalie) manque.push('une ligne contient une valeur invalide ou un taux de TVA manquant');
+    var remise = lire($('remise').value, 2);
+    if (remise === null) manque.push('la remise (montant invalide)');
+    var acompte = lire($('acompte').value, 2);
+    if (acompte === null) manque.push('l’acompte (montant invalide)');
+    if (!devis) exige($('p-penalites').value.trim(), 'le taux des pénalités de retard');
+    if (!devis && !pro && !$('p-garantie').value.trim()) { /* facultatif : rappel seulement */ }
+
+    var v = $('verif');
+    if (manque.length) {
+      v.className = 'verif';
+      v.innerHTML = '<strong>À compléter avant d’envoyer le document (' + manque.length + ')</strong><ul>' + manque.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>';
+    } else {
+      v.className = 'verif ok';
+      v.innerHTML = '<strong>Toutes les mentions obligatoires prévues par l’outil sont renseignées.</strong> Relisez le document : c’est vous qui en êtes responsable.';
+    }
+
+    // ----- Document -----
+    var valides = ls.filter(function (l) { return l.qte !== null && l.pu !== null && l.des && l.qte > 0 && l.pu > 0 && (franchise || (l.taux !== null && l.taux !== '')); })
+      .map(function (l) { return { des: l.des, qte: l.qte, pu: l.pu, taux: franchise ? 0 : l.taux }; });
+    var r = calculer(valides, remise || 0, franchise);
+    var vide = '<span class="vide">à compléter</span>';
+    function o(x) { return x ? esc(x) : vide; }
+
+    var vendeur = '<strong>' + o(nom) + '</strong>' + (societe ? '<br>' + o($('v-societe').value.trim()) : '<br>Entrepreneur individuel (EI)') +
+      '<br>' + (adrV ? nl(adrV) : vide) + '<br>Siren : ' + o(siren) +
+      (!franchise ? '<br>TVA intracommunautaire : ' + o($('v-numtva').value.trim()) : '') +
+      ($('v-contact').value.trim() ? '<br>' + esc($('v-contact').value.trim()) : '');
+    var client = '<strong>' + o($('c-nom').value.trim()) + '</strong><br>' + ($('c-adresse').value.trim() ? nl($('c-adresse').value.trim()) : vide) +
+      (pro ? '<br>Siren : ' + o($('c-siren').value.replace(/\s/g, '')) : '') +
+      ($('c-livraison').value.trim() ? '<br>Livraison : ' + esc($('c-livraison').value.trim()) : '') +
+      (pro && $('c-bdc').value.trim() ? '<br>Bon de commande n° ' + esc($('c-bdc').value.trim()) : '');
+
+    var h = '<div class="doc-tete"><div>' + vendeur + '</div><div><h2>' + (devis ? 'Devis' : 'Facture') + ' n° ' + o($('numero').value.trim()) + '</h2>' +
+      'Date d’émission : ' + (dateFr($('date-emission').value) || vide) +
+      (devis ? '<br>Valable jusqu’au : ' + (dateFr($('validite').value) || vide)
+             : '<br>Date de la vente ou prestation : ' + (dateFr($('date-presta').value) || vide)) +
+      '<br>Nature : ' + o($('nature').value) + '<br><br><strong>Client</strong><br>' + client + '</div></div>';
+
+    h += '<table><thead><tr><th>Désignation</th><th class="d">Qté</th><th class="d">PU HT</th>' + (franchise ? '' : '<th class="d">TVA</th>') + '<th class="d">Total HT</th></tr></thead><tbody>';
+    if (!valides.length) h += '<tr><td colspan="5" class="vide">Aucune ligne complète.</td></tr>';
+    valides.forEach(function (l) {
+      h += '<tr><td>' + nl(l.des) + '</td><td class="d">' + (l.qte / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 3 }) + '</td><td class="d">' + E(l.pu) + '</td>' +
+        (franchise ? '' : '<td class="d">' + (l.taux / 100).toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + ' %</td>') + '<td class="d">' + E(l.ht) + '</td></tr>';
+    });
+    h += '</tbody></table><table class="totaux">';
+    if (remise) h += '<tr><td>Total HT avant remise</td><td class="d">' + E(r.sommeHT) + '</td></tr><tr><td>Remise</td><td class="d">− ' + E(remise) + '</td></tr>';
+    h += '<tr><td>Total HT</td><td class="d">' + E(r.htNet) + '</td></tr>';
+    r.detail.forEach(function (d) { h += '<tr><td>TVA ' + (d.taux / 100).toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + ' % sur ' + E(d.base) + '</td><td class="d">' + E(d.tva) + '</td></tr>'; });
+    h += '<tr class="t"><td>Total TTC</td><td class="d">' + E(r.ttc) + '</td></tr>';
+    if (!devis && acompte) h += '<tr><td>Acompte déjà versé</td><td class="d">− ' + E(acompte) + '</td></tr><tr class="t"><td>Reste à payer</td><td class="d">' + E(r.ttc - acompte) + '</td></tr>';
+    h += '</table><div class="mentions">';
+    if (franchise) h += '<p>TVA non applicable, art. 293 B du code général des impôts.</p>';
+    else if ($('v-debits').checked) h += '<p>Option pour le paiement de la taxe d’après les débits.</p>';
+    if (artisan) h += '<p>Assurance professionnelle : ' + o($('v-assurance').value.trim()) + '</p>';
+    if (!devis) {
+      h += '<p>Date limite de règlement : ' + (dateFr($('echeance').value) || vide) + '.</p>' +
+        '<p>Escompte pour paiement anticipé : ' + o($('p-escompte').value.trim()) + '.</p>' +
+        '<p>Pénalités de retard : ' + o($('p-penalites').value.trim()) + ', exigibles sans rappel.</p>' +
+        (pro ? '<p>Indemnité forfaitaire de 40 € pour frais de recouvrement en cas de retard de paiement.</p>' : '') +
+        ($('p-garantie').value.trim() ? '<p>' + esc($('p-garantie').value.trim()) + '</p>' : '') +
+        ($('p-moyens').value.trim() ? '<p>Paiement : ' + esc($('p-moyens').value.trim()) + '</p>' : '');
+    } else {
+      h += '<div class="signature">Bon pour accord — date, nom et signature du client :</div>';
+    }
+    h += '</div>';
+    $('doc').innerHTML = h;
+  }
+
+  f.addEventListener('input', maj);
+  f.addEventListener('change', maj);
+  f.addEventListener('submit', function (e) { e.preventDefault(); });
+  $('imprimer').addEventListener('click', function () { window.print(); });
+  var auj = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+  $('date-emission').value = auj.getFullYear() + '-' + p(auj.getMonth() + 1) + '-' + p(auj.getDate());
+  ajouterLigne();
+})();
+</script>
