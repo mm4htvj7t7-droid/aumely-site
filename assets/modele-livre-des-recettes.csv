@@ -1,0 +1,6 @@
+﻿Date;Client (origine de la recette);Référence de la pièce (facture, ticket);Mode de règlement;Montant encaissé (€)
+03/12/2026;Mme Durand;F-2026-041;Virement;240,00
+05/12/2026;SARL Martin;F-2026-042;Chèque;1150,00
+05/12/2026;Ventes du jour (moins de 76 € chacune);Tickets de caisse;Espèces;132,00
+;;;;
+Total du trimestre (à faire tous les 3 mois);;;;=SOMME(E2:E4)
